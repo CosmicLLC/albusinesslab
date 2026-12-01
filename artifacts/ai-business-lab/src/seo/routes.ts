@@ -121,9 +121,9 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: "/contact",
-    title: "Book an AI Strategy Session | AI Business Lab",
+    title: "Book a 15-Minute Call | AI Biz Lab",
     description:
-      "Book a 30-minute strategy session to find where AI can deliver a 20%+ efficiency gain in your business.",
+      "Pick a time and James calls you. A quick, no-pitch-deck call with AI Biz Lab in Woonsocket, RI.",
     indexable: true,
     source: "src/pages/contact.tsx",
   },

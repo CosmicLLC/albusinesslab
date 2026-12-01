@@ -110,9 +110,9 @@ export default function Contact() {
             className="text-center mb-12"
           >
             <p className="text-sm font-semibold uppercase tracking-widest text-accent mb-4">Schedule a Call</p>
-            <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-foreground mb-4">Book a 30-Minute Strategy Session</h1>
+            <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-foreground mb-4">Book a 15-minute call.</h1>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Book a time directly with a partner to discuss your transformation goals.
+              Pick a time. James calls you. No pitch deck.
             </p>
           </motion.div>
           <motion.div
@@ -238,12 +238,8 @@ export default function Contact() {
             className="flex flex-col sm:flex-row gap-12 sm:gap-24"
           >
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Global Headquarters</h3>
-              <p className="text-foreground">Walpole, MA<br/>Operating Worldwide</p>
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Direct Inquiries</h3>
-              <p className="text-foreground">partners@aibusinesslab.example.com</p>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Based In</h3>
+              <p className="text-foreground">Woonsocket, RI<br/>Serving northern Rhode Island</p>
             </div>
           </motion.div>
         </Container>
