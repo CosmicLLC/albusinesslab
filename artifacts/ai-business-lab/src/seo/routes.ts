@@ -135,6 +135,63 @@ export const ROUTES: RouteSeo[] = [
     indexable: true,
     source: "src/pages/website-builder.tsx",
   },
+  {
+    path: "/hvac",
+    title: "Never Miss Another Heating Call | HVAC, Northern RI",
+    description:
+      "Missed calls get a text back in seconds, every job gets a review request, and your Google profile stays sharp. Free 30-day pilot for 3 RI HVAC shops.",
+    indexable: true,
+    source: "src/pages/hvac.tsx",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Never-Miss-a-Job System for HVAC",
+        description: "Missed-call text-back, review requests and replies, Google Business Profile tune-up and a monthly report for HVAC contractors.",
+        url: `${SITE_URL}/hvac`,
+        provider,
+        areaServed: { "@type": "State", name: "Rhode Island" },
+      },
+    ],
+  },
+  {
+    path: "/plumbing",
+    title: "Never Miss Another Plumbing Call | Northern RI",
+    description:
+      "Every missed caller gets a text back in seconds, every job gets a review request, and your Google profile stays current. Free pilot for 2 RI plumbers.",
+    indexable: true,
+    source: "src/pages/plumbing.tsx",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Never-Miss-a-Job System for Plumbers",
+        description: "Missed-call text-back, review requests and replies, Google Business Profile tune-up and a monthly report for plumbing contractors.",
+        url: `${SITE_URL}/plumbing`,
+        provider,
+        areaServed: { "@type": "State", name: "Rhode Island" },
+      },
+    ],
+  },
+  {
+    path: "/ai-receptionist",
+    title: "AI Receptionist for Contractors | AI Biz Lab",
+    description:
+      "Answers every call in your shop's name, even at 2 a.m. Asks what's wrong, books the job or takes a message, and texts you a summary. $597/mo.",
+    indexable: true,
+    source: "src/pages/ai-receptionist.tsx",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "AI Receptionist for Contractors",
+        description: "A phone receptionist that answers in the shop's name, books jobs or takes messages, and texts the owner a summary.",
+        url: `${SITE_URL}/ai-receptionist`,
+        provider,
+        areaServed: { "@type": "State", name: "Rhode Island" },
+      },
+    ],
+  },
 ];
 
 export const NOT_FOUND_SEO = {

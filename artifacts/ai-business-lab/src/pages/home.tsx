@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { ArrowRight, Check, X, ChevronDown, Brain, Users, TrendingUp, Clock } from "lucide-react"
+import { ArrowRight, Check, X, ChevronDown, Brain, Users, TrendingUp, Clock, Flame, Droplets, PhoneCall } from "lucide-react"
 import { Link } from "wouter"
 import { useState } from "react"
 
@@ -170,6 +170,48 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* ── For Local Contractors ── */}
+      <Section className="border-b border-border bg-muted/30">
+        <Container>
+          <motion.div {...fadeUp} className="max-w-2xl mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">For Local Contractors</p>
+            <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
+              Never miss another job
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Every missed caller gets a text back in seconds. Free 30-day pilot for 3 northern RI shops.
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            {[
+              { href: "/hvac", icon: Flame, title: "HVAC", desc: "Stop losing heating jobs to voicemail." },
+              { href: "/plumbing", icon: Droplets, title: "Plumbing", desc: "Stop losing plumbing jobs to voicemail." },
+              { href: "/ai-receptionist", icon: PhoneCall, title: "AI Receptionist", desc: "Every call answered, even at 2 a.m." },
+            ].map((item, i) => (
+              <motion.div
+                key={item.href}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+              >
+                <Link
+                  href={item.href}
+                  className="group flex flex-col h-full border border-border rounded-lg p-6 md:p-7 bg-white hover:shadow-md transition-shadow"
+                >
+                  <item.icon className="w-6 h-6 text-primary mb-4" />
+                  <h3 className="text-base font-bold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">{item.desc}</p>
+                  <span className="mt-5 text-sm font-semibold text-primary inline-flex items-center">
+                    See the offer <ArrowRight className="ml-1.5 w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </Section>
 
       {/* ── Impact Metrics ── */}
       <Section className="border-b border-border">

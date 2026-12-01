@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import { useState, useEffect } from "react"
+import { BOOKING_URL } from "@/lib/booking"
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -122,7 +123,7 @@ export default function Contact() {
           >
             <div
               className="calendly-inline-widget"
-              data-url="https://calendly.com/cosmic-company-llc/30min"
+              data-url={BOOKING_URL}
               style={{ minWidth: "320px", height: "700px" }}
             />
           </motion.div>

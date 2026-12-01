@@ -12,6 +12,9 @@ import Insights from "@/pages/insights";
 import About from "@/pages/about";
 import Contact from "@/pages/contact";
 import WebsiteBuilder from "@/pages/website-builder";
+import Hvac from "@/pages/hvac";
+import Plumbing from "@/pages/plumbing";
+import AiReceptionist from "@/pages/ai-receptionist";
 import NotFound from "@/pages/not-found";
 import { useRouteSeo } from "@/seo/useRouteSeo";
 
@@ -30,6 +33,9 @@ export function AppRoutes() {
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
         <Route path="/website-builder" component={WebsiteBuilder} />
+        <Route path="/hvac" component={Hvac} />
+        <Route path="/plumbing" component={Plumbing} />
+        <Route path="/ai-receptionist" component={AiReceptionist} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

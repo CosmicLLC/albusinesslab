@@ -2,9 +2,15 @@ import { Link, useLocation } from "wouter"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
-import { Menu, X } from "lucide-react"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+
+const CONTRACTOR_LINKS = [
+  { href: "/hvac", label: "HVAC" },
+  { href: "/plumbing", label: "Plumbing" },
+  { href: "/ai-receptionist", label: "AI Receptionist" },
+]
 
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
@@ -40,6 +46,33 @@ export function Navbar() {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
+            <div className="relative group">
+              <button
+                className={cn(
+                  "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary",
+                  CONTRACTOR_LINKS.some((l) => l.href === location) ? "text-primary" : "text-muted-foreground"
+                )}
+                aria-haspopup="true"
+              >
+                For Contractors <ChevronDown className="w-3.5 h-3.5" />
+              </button>
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
+                <div className="bg-white border border-border rounded-lg shadow-md py-2 min-w-[180px]">
+                  {CONTRACTOR_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "block px-4 py-2 text-sm font-medium transition-colors hover:text-primary hover:bg-muted/40",
+                        location === link.href ? "text-primary" : "text-muted-foreground"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -92,6 +125,23 @@ export function Navbar() {
               >
                 Home
               </Link>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">For Contractors</p>
+                <div className="flex flex-col space-y-4 pl-1">
+                  {CONTRACTOR_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "text-xl font-medium tracking-tight",
+                        location === link.href ? "text-primary" : "text-muted-foreground"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
