@@ -22,6 +22,8 @@ export type RouteSeo = {
   indexable: boolean;
   /** Source file of the page, used to derive <lastmod> from git history. */
   source: string;
+  /** Link-preview image for this page; defaults to DEFAULT_OG_IMAGE. */
+  ogImage?: string;
   /** Extra JSON-LD objects for this page only. */
   jsonLd?: Record<string, unknown>[];
 };
@@ -142,6 +144,7 @@ export const ROUTES: RouteSeo[] = [
       "Missed calls get a text back in seconds, every job gets a review request, and your Google profile stays sharp. Free 30-day pilot for 3 RI HVAC shops.",
     indexable: true,
     source: "src/pages/hvac.tsx",
+    ogImage: `${SITE_URL}/og-hvac.jpg`,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -161,6 +164,7 @@ export const ROUTES: RouteSeo[] = [
       "Every missed caller gets a text back in seconds, every job gets a review request, and your Google profile stays current. Free pilot for 2 RI plumbers.",
     indexable: true,
     source: "src/pages/plumbing.tsx",
+    ogImage: `${SITE_URL}/og-plumbing.jpg`,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -191,6 +195,22 @@ export const ROUTES: RouteSeo[] = [
         areaServed: { "@type": "State", name: "Rhode Island" },
       },
     ],
+  },
+  {
+    path: "/privacy",
+    title: "Privacy Policy | AI Biz Lab",
+    description:
+      "How AI Biz Lab collects, uses and protects information, including text messages sent for local businesses.",
+    indexable: true,
+    source: "src/pages/privacy.tsx",
+  },
+  {
+    path: "/terms",
+    title: "Terms of Service | AI Biz Lab",
+    description:
+      "Terms for AI Biz Lab's services: the free pilot, month-to-month billing, the monthly promise and text messaging.",
+    indexable: true,
+    source: "src/pages/terms.tsx",
   },
 ];
 

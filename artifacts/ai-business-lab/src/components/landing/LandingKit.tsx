@@ -1,10 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, type ReactNode } from "react"
+import { useLocation } from "wouter"
 import { ArrowRight, Check, ChevronDown, Phone, PlayCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { BOOKING_URL, DEMO_VIDEO_URL, FOUNDING_SPOTS_LEFT, PHONE_DISPLAY, PHONE_TEL } from "@/lib/booking"
+import { bookingUrlFor, DEMO_VIDEO_URL, FOUNDING_SPOTS_LEFT, PHONE_DISPLAY, PHONE_TEL } from "@/lib/booking"
 import { cn } from "@/lib/utils"
 
 // Shared building blocks for the contractor landing pages. Styling mirrors
@@ -47,6 +48,7 @@ export function BookCallButton({
   variant?: "hero" | "primary"
   label?: string
 }) {
+  const [location] = useLocation()
   return (
     <Button
       asChild
@@ -59,7 +61,7 @@ export function BookCallButton({
         className,
       )}
     >
-      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+      <a href={bookingUrlFor(location)} target="_blank" rel="noopener noreferrer">
         {label}
         <ArrowRight className="ml-2 w-4 h-4" />
       </a>
@@ -108,7 +110,7 @@ export function LandingHero({
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
           {label && (
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="text-xs font-bold uppercase tracking-widest text-[#3B82F6] mb-5"
@@ -117,7 +119,7 @@ export function LandingHero({
             </motion.p>
           )}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.08] tracking-tight mb-6"
@@ -125,7 +127,7 @@ export function LandingHero({
             {title} <span className="text-[#3B82F6]">{highlight}</span>
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-white/70 text-lg leading-relaxed max-w-2xl mb-8"
@@ -135,7 +137,7 @@ export function LandingHero({
 
           {/* The offer, stated plainly, right in the hero */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
             className="w-full max-w-2xl rounded-lg border border-white/15 bg-white/[0.06] backdrop-blur-sm p-5 md:p-6 mb-8 text-left"
@@ -144,7 +146,7 @@ export function LandingHero({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             className="flex flex-col items-center gap-3 w-full sm:w-auto"
@@ -162,11 +164,11 @@ export function LandingHero({
 }
 
 /** The pilot offer as it appears inside the hero. */
-export function HeroPilotOffer() {
+export function HeroPilotOffer({ spots = "First 3 northern RI shops" }: { spots?: string }) {
   return (
     <>
       <p className="text-xs font-bold uppercase tracking-widest text-[#3B82F6] mb-2">
-        The offer · First 3 northern RI shops
+        The offer · {spots}
       </p>
       <p className="text-white text-xl md:text-2xl font-bold leading-snug mb-4">
         Free for 30 days. We set it all up. You keep your number.
@@ -288,10 +290,10 @@ export function HowItWorks({ steps }: { steps: { title: string; desc: string }[]
   )
 }
 
-export function PilotBox() {
+export function PilotBox({ spots = "First 3 shops only" }: { spots?: string }) {
   return (
     <motion.div {...fadeUp} className="bg-primary text-primary-foreground rounded-lg p-7 md:p-9">
-      <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-2">First 3 shops only</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-2">{spots}</p>
       <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">Free 30-day pilot</h3>
       <ul className="space-y-4">
         {[
@@ -401,7 +403,15 @@ export function FAQ({ items }: { items: { q: string; a: ReactNode }[] }) {
   )
 }
 
-export function FinalCTA({ eyebrow, title }: { eyebrow: string; title: string }) {
+export function FinalCTA({
+  eyebrow,
+  title,
+  note = "A free 15-minute call with James · Free 30-day pilot for 3 northern RI shops",
+}: {
+  eyebrow: string
+  title: string
+  note?: string
+}) {
   return (
     <section className="bg-foreground text-background py-20 md:py-28">
       <Container>
@@ -410,7 +420,7 @@ export function FinalCTA({ eyebrow, title }: { eyebrow: string; title: string })
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-8">{title}</h2>
           <BookCallButton />
           <p className="text-background/60 text-sm mt-6">
-            A free 15-minute call with James · Free 30-day pilot for 3 northern RI shops
+            {note}
           </p>
         </motion.div>
       </Container>

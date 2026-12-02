@@ -33,7 +33,7 @@ export function useRouteSeo() {
     setMeta("name", "robots", route?.indexable ? "index, follow" : "noindex, follow");
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
-    setMeta("property", "og:image", DEFAULT_OG_IMAGE);
+    setMeta("property", "og:image", route?.ogImage ?? DEFAULT_OG_IMAGE);
     if (route) {
       setMeta("property", "og:url", canonicalUrl(route.path));
       let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

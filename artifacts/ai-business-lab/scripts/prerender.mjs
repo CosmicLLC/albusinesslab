@@ -24,7 +24,7 @@ const esc = (s) =>
 const jsonLd = (obj) =>
   `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
-function headFor({ title, description, canonical, indexable, extraJsonLd = [] }) {
+function headFor({ title, description, canonical, indexable, ogImage, extraJsonLd = [] }) {
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
@@ -35,7 +35,7 @@ function headFor({ title, description, canonical, indexable, extraJsonLd = [] })
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     canonical ? `<meta property="og:url" content="${canonical}" />` : "",
-    `<meta property="og:image" content="${DEFAULT_OG_IMAGE}" />`,
+    `<meta property="og:image" content="${ogImage ?? DEFAULT_OG_IMAGE}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     jsonLd(ORGANIZATION_JSON_LD),
     ...extraJsonLd.map(jsonLd),
@@ -63,6 +63,7 @@ for (const r of ROUTES) {
     description: r.description,
     canonical: canonicalUrl(r.path),
     indexable: r.indexable,
+    ogImage: r.ogImage,
     extraJsonLd: r.jsonLd,
   }));
   const file = r.path === "/" ? "index.html" : `${r.path.slice(1)}.html`;

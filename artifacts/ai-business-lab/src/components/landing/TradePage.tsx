@@ -19,6 +19,7 @@ import {
 
 export type TradeConfig = {
   label?: string
+  pilotSpots?: string // hero offer label, e.g. "2 plumbing pilots in northern RI"
   heroTitle: string
   heroHighlight: string
   heroSub: string
@@ -96,7 +97,7 @@ export function TradePage({ c }: { c: TradeConfig }) {
         title={c.heroTitle}
         highlight={c.heroHighlight}
         sub={c.heroSub}
-        offer={<HeroPilotOffer />}
+        offer={<HeroPilotOffer spots={c.pilotSpots} />}
       />
 
       <Section className="border-b border-border bg-muted/30">
@@ -139,7 +140,7 @@ export function TradePage({ c }: { c: TradeConfig }) {
         <Container>
           <SectionHeading eyebrow="The offer" title="Try it free. Then decide." />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <PilotBox />
+            <PilotBox spots={c.pilotSpots ? `${c.pilotSpots}` : undefined} />
             <CorePricing />
           </div>
         </Container>
@@ -160,7 +161,15 @@ export function TradePage({ c }: { c: TradeConfig }) {
         </Container>
       </Section>
 
-      <FinalCTA eyebrow={c.finalEyebrow} title={c.finalTitle} />
+      <FinalCTA
+        eyebrow={c.finalEyebrow}
+        title={c.finalTitle}
+        note={
+          c.pilotSpots
+            ? `A free 15-minute call with James · Free 30-day pilot: ${c.pilotSpots}`
+            : undefined
+        }
+      />
     </div>
   )
 }

@@ -219,7 +219,10 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    setShowIntro(!reduced);
+    // Offer landing pages are opened from a text on a phone: show the page at once.
+    const path = window.location.pathname.replace(/\/+$/, "");
+    const isLanding = ["/hvac", "/plumbing"].includes(path);
+    setShowIntro(!reduced && !isLanding);
   }, []);
 
   const handleDone = useCallback(() => setShowIntro(false), []);

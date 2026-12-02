@@ -28,7 +28,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen flex flex-col relative bg-background text-foreground">
         <LandingHeader />
-        <main className="flex-1 pt-20 pb-20 md:pb-0">{children}</main>
+        <main className="flex-1 pt-20">{children}</main>
+        <footer className="bg-foreground text-background/50 text-xs text-center pt-2 pb-24 md:pb-6">
+          © {new Date().getFullYear()} AI Biz Lab · Woonsocket, RI ·{" "}
+          <a href="/privacy" className="underline hover:text-background">Privacy</a> ·{" "}
+          <a href="/terms" className="underline hover:text-background">Terms</a>
+        </footer>
         <StickyCallBar />
       </div>
     )

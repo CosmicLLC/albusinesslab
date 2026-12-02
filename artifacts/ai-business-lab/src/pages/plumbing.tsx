@@ -20,6 +20,7 @@ export default function Plumbing() {
     <TradePage
       c={{
         label: "Coming next · Taking 2 plumbing pilots",
+        pilotSpots: "2 plumbing pilots in northern RI",
         heroTitle: "Stop losing plumbing jobs",
         heroHighlight: "to voicemail.",
         heroSub:
