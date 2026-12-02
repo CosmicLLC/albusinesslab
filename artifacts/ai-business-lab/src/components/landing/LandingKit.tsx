@@ -19,7 +19,7 @@ export const fadeUp = {
 }
 
 export const COMPLIANCE_LINE =
-  "We never post fake reviews, only ask happy customers, or text anyone who opts out."
+  "We never post fake reviews, never pay for reviews, and never text anyone who opts out."
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
