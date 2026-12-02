@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from "framer-motion"
 const CONTRACTOR_LINKS = [
   { href: "/hvac", label: "HVAC" },
   { href: "/plumbing", label: "Plumbing" },
-  { href: "/ai-receptionist", label: "AI Receptionist" },
 ]
 
 const NAV_LINKS = [

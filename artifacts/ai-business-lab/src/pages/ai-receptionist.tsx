@@ -8,7 +8,7 @@ import {
   HowItWorks,
   FAQ,
   FinalCTA,
-  OwnerSignoff,
+  WhoBehind,
   fadeUp,
 } from "@/components/landing/LandingKit"
 
@@ -112,8 +112,8 @@ export default function AiReceptionist() {
         </Container>
       </Section>
 
+      <WhoBehind />
       <FinalCTA eyebrow="Start with a quick call" title="Book a 15-minute call." />
-      <OwnerSignoff />
     </div>
   )
 }

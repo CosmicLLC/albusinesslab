@@ -14,7 +14,7 @@ import {
   MonthlyPromise,
   FAQ,
   FinalCTA,
-  OwnerSignoff,
+  WhoBehind,
 } from "./LandingKit"
 
 export type TradeConfig = {
@@ -106,7 +106,7 @@ export function TradePage({ c }: { c: TradeConfig }) {
         </Container>
       </Section>
 
-      <Section id="how-it-works" className="border-b border-border scroll-mt-20">
+      <Section className="border-b border-border">
         <Container>
           <SectionHeading
             eyebrow="See it work"
@@ -117,15 +117,15 @@ export function TradePage({ c }: { c: TradeConfig }) {
         </Container>
       </Section>
 
+      <Section className="border-b border-border">
+        <Container>{c.paysForItself}</Container>
+      </Section>
+
       <Section className="border-b border-border bg-muted/30">
         <Container>
           <SectionHeading eyebrow="What you get" title="The Never-Miss-a-Job System" />
           <CoreFeatures items={features} />
         </Container>
-      </Section>
-
-      <Section className="border-b border-border">
-        <Container>{c.paysForItself}</Container>
       </Section>
 
       <Section className="border-b border-border bg-muted/30">
@@ -151,6 +151,8 @@ export function TradePage({ c }: { c: TradeConfig }) {
         </Container>
       </Section>
 
+      <WhoBehind />
+
       <Section>
         <Container>
           <SectionHeading eyebrow="FAQ" title="Straight answers" />
@@ -159,7 +161,6 @@ export function TradePage({ c }: { c: TradeConfig }) {
       </Section>
 
       <FinalCTA eyebrow={c.finalEyebrow} title={c.finalTitle} />
-      <OwnerSignoff />
     </div>
   )
 }

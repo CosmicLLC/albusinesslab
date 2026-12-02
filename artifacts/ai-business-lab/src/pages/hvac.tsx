@@ -78,7 +78,7 @@ export default function Hvac() {
         heroTitle: "Stop losing heating jobs",
         heroHighlight: "to voicemail.",
         heroSub:
-          "When you're on a roof or under a furnace, the phone goes to voicemail, and most people call the next shop. We text every missed caller back in seconds, so they wait for you.",
+          "We text every missed caller back in seconds, so they wait for you instead of calling the next shop. Local, set up in 48 hours, no contract.",
         trade: "heating",
         textBackQuestion: "your system",
         problems: [

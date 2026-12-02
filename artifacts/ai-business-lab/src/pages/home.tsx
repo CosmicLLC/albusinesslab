@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { ArrowRight, Check, X, ChevronDown, Flame, Droplets, PhoneCall } from "lucide-react"
+import { ArrowRight, Check, X, ChevronDown, Flame, Droplets } from "lucide-react"
 import { Link } from "wouter"
 import { useState } from "react"
 
@@ -183,11 +183,10 @@ export default function Home() {
               Every missed caller gets a text back in seconds. Free 30-day pilot for 3 northern RI shops.
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl">
             {[
               { href: "/hvac", icon: Flame, title: "HVAC", desc: "Stop losing heating jobs to voicemail." },
               { href: "/plumbing", icon: Droplets, title: "Plumbing", desc: "Stop losing plumbing jobs to voicemail." },
-              { href: "/ai-receptionist", icon: PhoneCall, title: "AI Receptionist", desc: "Every call answered, even at 2 a.m." },
             ].map((item, i) => (
               <motion.div
                 key={item.href}

@@ -1,10 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, type ReactNode } from "react"
-import { ArrowRight, Check, ChevronDown, PlayCircle } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Phone, PlayCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { BOOKING_URL, DEMO_VIDEO_URL, FOUNDING_SPOTS_LEFT } from "@/lib/booking"
+import { BOOKING_URL, DEMO_VIDEO_URL, FOUNDING_SPOTS_LEFT, PHONE_DISPLAY, PHONE_TEL } from "@/lib/booking"
 import { cn } from "@/lib/utils"
 
 // Shared building blocks for the contractor landing pages. Styling mirrors
@@ -41,7 +41,7 @@ export function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title
 export function BookCallButton({
   className,
   variant = "hero",
-  label = "Book a 15-minute call",
+  label = "Show me what I'm missing",
 }: {
   className?: string
   variant?: "hero" | "primary"
@@ -82,16 +82,12 @@ export function LandingHero({
   highlight,
   sub,
   offer,
-  secondaryHref = "#how-it-works",
-  secondaryLabel = "See how it works",
 }: {
   label?: string
   title: string
   highlight: string
   sub: string
   offer: ReactNode
-  secondaryHref?: string
-  secondaryLabel?: string
 }) {
   return (
     <section
@@ -151,17 +147,10 @@ export function LandingHero({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto"
+            className="flex flex-col items-center gap-3 w-full sm:w-auto"
           >
             <BookCallButton />
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-[54px] px-8 text-[17px] font-semibold bg-transparent border-white/25 text-white hover:bg-white/10 hover:text-white w-full sm:w-auto"
-            >
-              <a href={secondaryHref}>{secondaryLabel}</a>
-            </Button>
+            <p className="text-white/60 text-sm">Books a free 15-minute call with James. No pitch deck.</p>
           </motion.div>
           <div className="mt-6">
             <TrustStrip dark />
@@ -351,10 +340,7 @@ export function CorePricing({ mentionPlus = true }: { mentionPlus?: boolean }) {
       {mentionPlus && (
         <p className="text-sm text-muted-foreground border-t border-border pt-5 mt-auto">
           <span className="font-semibold text-foreground">Want the phone answered too?</span> Plus adds a receptionist
-          that answers and books calls for $597/mo, offered after month 1.{" "}
-          <a href="/ai-receptionist" className="text-primary font-medium hover:underline">
-            See Plus
-          </a>
+          that answers and books calls for $597/mo, offered after month 1.
         </p>
       )}
     </motion.div>
@@ -424,7 +410,7 @@ export function FinalCTA({ eyebrow, title }: { eyebrow: string; title: string })
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-8">{title}</h2>
           <BookCallButton />
           <p className="text-background/60 text-sm mt-6">
-            Free 30-day pilot for 3 northern RI shops · Month-to-month after
+            A free 15-minute call with James · Free 30-day pilot for 3 northern RI shops
           </p>
         </motion.div>
       </Container>
@@ -432,26 +418,57 @@ export function FinalCTA({ eyebrow, title }: { eyebrow: string; title: string })
   )
 }
 
-export function OwnerSignoff() {
+/** "Who's behind it": photo, location, operator background, direct line. */
+export function WhoBehind() {
   return (
-    <section className="border-t border-border bg-white py-10">
+    <Section className="border-b border-border bg-white">
       <Container>
-        <div className="flex flex-col md:flex-row items-center gap-5 md:gap-6 text-center md:text-left max-w-4xl mx-auto">
+        <motion.div
+          {...fadeUp}
+          className="max-w-4xl mx-auto flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10"
+        >
           <img
             src="/james-288.webp"
-            width={64}
-            height={64}
+            width={144}
+            height={144}
             loading="lazy"
-            alt="James Greulich"
-            className="w-16 h-16 rounded-full object-cover border border-border flex-shrink-0"
+            alt="James Greulich, AI Biz Lab, Woonsocket RI"
+            className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover flex-shrink-0 border border-border shadow-md"
           />
-          <div>
-            <p className="font-semibold text-foreground">James Greulich · AI Biz Lab · Woonsocket, RI</p>
-            <p className="text-sm text-muted-foreground mt-1">{COMPLIANCE_LINE}</p>
+          <div className="flex-1 text-center md:text-left">
+            <Eyebrow className="mb-3">Who's behind it</Eyebrow>
+            <p className="text-lg md:text-xl text-foreground leading-relaxed mb-3">
+              I'm <span className="font-semibold">James Greulich</span>, in Woonsocket, RI. Before this I ran a $5M
+              operation and trained the people who ran it, so I know what a missed call costs.
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-5">
+              I set this up for your shop myself, and I'll come by in person if you want.
+            </p>
+            <a
+              href={PHONE_TEL}
+              className="inline-flex items-center gap-2 text-primary font-semibold text-lg hover:underline"
+            >
+              <Phone className="w-5 h-5" /> Call or text me: {PHONE_DISPLAY}
+            </a>
+            <p className="text-sm text-muted-foreground mt-6">{COMPLIANCE_LINE}</p>
           </div>
-        </div>
+        </motion.div>
       </Container>
-    </section>
+    </Section>
+  )
+}
+
+/** Mobile-only tap-to-call bar pinned to the bottom of the screen. */
+export function StickyCallBar() {
+  return (
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-border px-4 py-3">
+      <a
+        href={PHONE_TEL}
+        className="flex items-center justify-center gap-2 w-full h-12 rounded-md bg-primary text-primary-foreground font-semibold text-base"
+      >
+        <Phone className="w-5 h-5" /> Call James: {PHONE_DISPLAY}
+      </a>
+    </div>
   )
 }
 

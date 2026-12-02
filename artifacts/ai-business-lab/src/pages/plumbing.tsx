@@ -23,7 +23,7 @@ export default function Plumbing() {
         heroTitle: "Stop losing plumbing jobs",
         heroHighlight: "to voicemail.",
         heroSub:
-          "When you're under a sink or in a crawlspace, the phone goes to voicemail, and most people call the next shop. We text every missed caller back in seconds, so they wait for you.",
+          "We text every missed caller back in seconds, so they wait for you instead of calling the next shop. Local, set up in 48 hours, no contract.",
         trade: "plumbing",
         textBackQuestion: "your plumbing",
         problems: [
