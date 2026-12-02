@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { ArrowRight, Check, X, ChevronDown, Brain, Users, TrendingUp, Clock } from "lucide-react"
+import { ArrowRight, Check, X, ChevronDown, Flame, Droplets } from "lucide-react"
 import { Link } from "wouter"
 import { useState } from "react"
 
@@ -171,33 +171,41 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Impact Metrics ── */}
-      <Section className="border-b border-border">
+      {/* ── For Local Contractors ── */}
+      <Section className="border-b border-border bg-muted/30">
         <Container>
-          <motion.div {...fadeUp}>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Impact Metrics</p>
-            <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground mb-14">
-              The AI Proficiency Gap: Research-Backed Impact Metrics
+          <motion.div {...fadeUp} className="max-w-2xl mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">For Local Contractors</p>
+            <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
+              Never miss another job
             </h2>
+            <p className="text-muted-foreground text-lg">
+              Every missed caller gets a text back in seconds. Free 30-day pilot for 3 northern RI shops.
+            </p>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl">
             {[
-              { stat: "92%", label: "Unprepared for AI", icon: Brain },
-              { stat: "68%", label: "Productivity Gain with AI", icon: TrendingUp },
-              { stat: "62%", label: "Skills Gap Reduction", icon: Users },
-              { stat: "2 Days", label: "Average Time to Value", icon: Clock },
+              { href: "/hvac", icon: Flame, title: "HVAC", desc: "Stop losing heating jobs to voicemail." },
+              { href: "/plumbing", icon: Droplets, title: "Plumbing", desc: "Stop losing plumbing jobs to voicemail." },
             ].map((item, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
+                key={item.href}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="flex flex-col items-start p-6 border border-border rounded-lg bg-white hover:shadow-md transition-shadow"
               >
-                <item.icon className="w-6 h-6 text-primary mb-4" />
-                <span className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-2">{item.stat}</span>
-                <span className="text-sm text-muted-foreground font-medium leading-snug">{item.label}</span>
+                <Link
+                  href={item.href}
+                  className="group flex flex-col h-full border border-border rounded-lg p-6 md:p-7 bg-white hover:shadow-md transition-shadow"
+                >
+                  <item.icon className="w-6 h-6 text-primary mb-4" />
+                  <h3 className="text-base font-bold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">{item.desc}</p>
+                  <span className="mt-5 text-sm font-semibold text-primary inline-flex items-center">
+                    See the offer <ArrowRight className="ml-1.5 w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -276,27 +284,6 @@ export default function Home() {
               </ul>
             </motion.div>
           </div>
-        </Container>
-      </Section>
-
-      {/* ── Testimonial ── */}
-      <Section className="border-b border-border">
-        <Container>
-          <motion.div {...fadeUp} className="max-w-3xl mx-auto text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-8">CEO Testimonial</p>
-            <blockquote className="text-xl md:text-2xl font-light text-foreground leading-relaxed mb-8 italic">
-              "I invested in an engagement with AI Business Lab for our executive team. Best decision in a long time. This is the first time I was genuinely excited about what we can do for our business. Having implemented many changes, we are a completely different company."
-            </blockquote>
-            <div className="flex items-center justify-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
-                B
-              </div>
-              <div className="text-left">
-                <p className="font-semibold text-foreground">Brad Parker</p>
-                <p className="text-sm text-muted-foreground">CEO, Enterprise Corp</p>
-              </div>
-            </div>
-          </motion.div>
         </Container>
       </Section>
 
