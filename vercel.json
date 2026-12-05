@@ -8,15 +8,115 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.aibizlab.org" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aibizlab.org"
+        }
+      ],
       "destination": "https://aibizlab.org/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing",
+      "destination": "/hvac",
+      "statusCode": 301
+    },
+    {
+      "source": "/plans",
+      "destination": "/hvac",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/hvac",
+      "destination": "/hvac",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-answering-service",
+      "destination": "/hvac",
+      "statusCode": 301
+    },
+    {
+      "source": "/missed-call-text-back",
+      "destination": "/hvac",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/plumbing",
+      "destination": "/plumbing",
+      "statusCode": 301
+    },
+    {
+      "source": "/book",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/schedule",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-school",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/grants",
+      "destination": "/training",
+      "statusCode": 301
+    },
+    {
+      "source": "/training-grants",
+      "destination": "/training",
+      "statusCode": 301
+    },
+    {
+      "source": "/workforce-training",
+      "destination": "/training",
       "statusCode": 301
     }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

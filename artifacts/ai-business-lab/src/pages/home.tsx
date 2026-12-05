@@ -1,10 +1,10 @@
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
-import { ArrowRight, Check, X, ChevronDown, Flame, Droplets } from "lucide-react"
+import { ArrowRight, Check, X, Flame, Droplets } from "lucide-react"
 import { Link } from "wouter"
-import { useState } from "react"
+import { FAQ } from "@/components/landing/LandingKit"
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -33,8 +33,6 @@ const faqs = [
 ]
 
 export default function Home() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
-
   return (
     <div className="flex flex-col w-full">
 
@@ -408,43 +406,7 @@ export default function Home() {
               Frequently Asked Questions
             </h2>
           </motion.div>
-          <div className="max-w-3xl space-y-2">
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-                className="border border-border rounded-lg overflow-hidden"
-              >
-                <button
-                  className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-muted/40 transition-colors"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  data-testid={`faq-toggle-${i}`}
-                >
-                  <span className="font-semibold text-foreground pr-4">{faq.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" as const }}
-                    >
-                      <p className="px-6 pb-6 pt-2 text-muted-foreground leading-relaxed text-sm border-t border-border bg-muted/20">
-                        {faq.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
+          <FAQ items={faqs} />
         </Container>
       </Section>
 

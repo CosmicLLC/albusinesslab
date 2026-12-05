@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from "framer-motion"
-import { useState, type ReactNode } from "react"
+import { motion } from "framer-motion"
+import { useId, useState, type ReactNode } from "react"
 import { useLocation } from "wouter"
 import { ArrowRight, Check, ChevronDown, Phone, PlayCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -366,6 +366,7 @@ export function MonthlyPromise() {
 
 export function FAQ({ items }: { items: { q: string; a: ReactNode }[] }) {
   const [open, setOpen] = useState<number | null>(0)
+  const uid = useId()
   return (
     <div className="max-w-3xl space-y-2">
       {items.map((faq, i) => (
@@ -374,6 +375,8 @@ export function FAQ({ items }: { items: { q: string; a: ReactNode }[] }) {
             className="w-full flex items-center justify-between px-5 md:px-6 py-5 text-left bg-white hover:bg-muted/40 transition-colors"
             onClick={() => setOpen(open === i ? null : i)}
             aria-expanded={open === i}
+            aria-controls={`${uid}-a${i}`}
+            data-faq-question
           >
             <span className="font-semibold text-foreground pr-4">{faq.q}</span>
             <ChevronDown
@@ -383,20 +386,24 @@ export function FAQ({ items }: { items: { q: string; a: ReactNode }[] }) {
               )}
             />
           </button>
-          <AnimatePresence initial={false}>
-            {open === i && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: "easeInOut" as const }}
-              >
-                <div className="px-5 md:px-6 pb-6 pt-3 text-muted-foreground leading-relaxed text-sm border-t border-border bg-muted/20">
-                  {faq.a}
-                </div>
-              </motion.div>
+          {/* Every answer stays in the DOM (and in the prerendered HTML, which
+              non-JS crawlers read). Collapsed answers are only hidden visually. */}
+          <div
+            id={`${uid}-a${i}`}
+            data-faq-answer
+            inert={open !== i}
+            aria-hidden={open !== i}
+            className={cn(
+              "grid transition-[grid-template-rows] duration-300 ease-in-out",
+              open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
             )}
-          </AnimatePresence>
+          >
+            <div className="overflow-hidden">
+              <div className="px-5 md:px-6 pb-6 pt-3 text-muted-foreground leading-relaxed text-sm border-t border-border bg-muted/20">
+                {faq.a}
+              </div>
+            </div>
+          </div>
         </div>
       ))}
     </div>
