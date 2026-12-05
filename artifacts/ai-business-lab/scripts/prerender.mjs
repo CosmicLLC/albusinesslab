@@ -43,9 +43,24 @@ function headFor({ title, description, canonical, indexable, ogImage, extraJsonL
   return tags.filter(Boolean).join("\n    ");
 }
 
+// Every FAQ answer must be in the static HTML: ChatGPT's crawler and other
+// non-JS bots never click to expand. Fails the build if any answer is empty.
+function checkFaqAnswers(url, html) {
+  const questions = (html.match(/data-faq-question/g) || []).length;
+  const answers = html.split("data-faq-answer").slice(1);
+  if (questions !== answers.length) {
+    throw new Error(`Prerender of ${url}: ${questions} FAQ questions but ${answers.length} answers in the HTML`);
+  }
+  answers.forEach((chunk, i) => {
+    const text = chunk.split("data-faq-question")[0].replace(/^[^>]*>/, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    if (text.length < 10) throw new Error(`Prerender of ${url}: FAQ answer ${i + 1} is missing from the HTML`);
+  });
+}
+
 function page(url, head) {
   const appHtml = render(url);
   if (!/<h1[\s>]/.test(appHtml)) throw new Error(`Prerender of ${url} produced no <h1>`);
+  checkFaqAnswers(url, appHtml);
   // Framer Motion renders its `initial` state (opacity:0 + transform) into
   // inline styles. Strip it so the static HTML paints immediately; the client
   // render (hidden under the intro overlay) re-applies the entrance animation.
@@ -102,9 +117,28 @@ fs.writeFileSync(
 );
 console.log(`wrote sitemap.xml (${urls.length} URLs)`);
 
+// Search engines and AI search/answer crawlers are named and allowed
+// explicitly. Robots.txt is the most common blocker for AI visibility.
+const ALLOWED_BOTS = [
+  "Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+  "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
+  "Applebot", "Applebot-Extended", "CCBot",
+];
 fs.writeFileSync(
   path.join(dist, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /api/",
+    "",
+    "# Search engines and AI search/answer crawlers: allowed",
+    ...ALLOWED_BOTS.map((b) => `User-agent: ${b}`),
+    "Allow: /",
+    "Disallow: /api/",
+    "",
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    "",
+  ].join("\n"),
 );
 console.log("wrote robots.txt");
 
